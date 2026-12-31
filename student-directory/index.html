@@ -6,6 +6,8 @@
   <meta name="description" content="SparkL student directory prototype using fictional sample records.">
   <title>SparkL | Student Directory</title>
   <style>
+    .student{display:block;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}.student:hover{border-color:#327d72;transform:translateY(-2px)}.student:focus-visible{outline:3px solid #327d72;outline-offset:3px}
+
     :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#182230;background:#f5f7fb;font-synthesis:none}
     *{box-sizing:border-box}
     body{margin:0;min-height:100vh}
@@ -62,22 +64,22 @@
       </div>
       <div class="meta"><span id="result-count" aria-live="polite">4 students</span><span>Search updates as you type</span></div>
       <section id="results" class="grid" aria-label="Student search results">
-        <article class="student" data-name="aisha khan" data-uid="sim-001">
+        <a class="student" href="student-profile.html?uid=SIM-001" aria-label="Open profile for Arjun Rao">Meera Nair">Rahul Das">Aisha Khan">"aisha khan" data-uid="sim-001">
           <div class="student-top"><div><h2>Aisha Khan</h2><div class="uid">UID: SIM-001</div></div><span class="grade">Grade 4</span></div>
           <dl><dt>Centre</dt><dd>Green Valley Learning Centre <span class="uid">(SIM-C01)</span></dd><dt>Academic years</dt><dd class="years"><span class="year">2025–2026</span><span class="year">2026–2027</span></dd></dl>
-        </article>
-        <article class="student" data-name="rahul das" data-uid="sim-002">
+        </a>
+        <a class="student" href="student-profile.html?uid=SIM-002" aria-label="Open profile for "rahul das" data-uid="sim-002">
           <div class="student-top"><div><h2>Rahul Das</h2><div class="uid">UID: SIM-002</div></div><span class="grade">Grade 4</span></div>
           <dl><dt>Centre</dt><dd>Green Valley Learning Centre <span class="uid">(SIM-C01)</span></dd><dt>Academic years</dt><dd class="years"><span class="year">2026–2027</span></dd></dl>
-        </article>
-        <article class="student" data-name="meera nair" data-uid="sim-003">
+        </a>
+        <a class="student" href="student-profile.html?uid=SIM-003" aria-label="Open profile for "meera nair" data-uid="sim-003">
           <div class="student-top"><div><h2>Meera Nair</h2><div class="uid">UID: SIM-003</div></div><span class="grade">Grade 5</span></div>
           <dl><dt>Centre</dt><dd>Sunrise Learning Centre <span class="uid">(SIM-C02)</span></dd><dt>Academic years</dt><dd class="years"><span class="year">2025–2026</span><span class="year">2026–2027</span></dd></dl>
-        </article>
-        <article class="student" data-name="arjun rao" data-uid="sim-004">
+        </a>
+        <a class="student" href="student-profile.html?uid=SIM-004" aria-label="Open profile for "arjun rao" data-uid="sim-004">
           <div class="student-top"><div><h2>Arjun Rao</h2><div class="uid">UID: SIM-004</div></div><span class="grade">Grade 3</span></div>
           <dl><dt>Centre</dt><dd>Sunrise Learning Centre <span class="uid">(SIM-C02)</span></dd><dt>Academic years</dt><dd class="years"><span class="year">2026–2027</span></dd></dl>
-        </article>
+        </a>
       </section>
     </section>
     <footer>Prototype demonstration only. No assessment scores or skill-grade values are displayed because approved assessment details were not supplied. School grade is shown separately from SparkL’s skill-grade assessment.</footer>
