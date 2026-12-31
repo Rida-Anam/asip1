@@ -70,7 +70,7 @@ function render(){
  $("monthlyBtn").setAttribute("aria-pressed",String(view==="month"));$("yearlyBtn").setAttribute("aria-pressed",String(view==="year"));
  $("monthWrap").style.display=view==="month"?"block":"none";
  let rows=all,label;
- if(view==="month"){const key=$("month").value;rows=all.filter(r=>monthKey(r.attendance_date)===key);const [y,m]=key.split("-");label=monthNames[Number(m)-1]+" "+y;}
+ if(view==="month"){const key=$("month").value;rows=all.filter(r=>monthKey(r.attendance_date)===key);const [y,m]=key.split("-");label=key?monthNames[Number(m)-1]+" "+y:"Choose a month";}
  else{label="Academic year "+year;}
  $("periodLabel").textContent=label;
  const c=counts(rows);$("presentTotal").textContent=c.present;$("absentTotal").textContent=c.absent;$("recordedTotal").textContent=c.recorded;$("rateTotal").textContent=c.rate;
@@ -92,8 +92,8 @@ function setYearOptions(student, preferredYear){
 }
 function setMonthOptions(year, preferredMonth){
  const months=Array.from({length:12},(_,i)=>year+"-"+String(i+1).padStart(2,"0"));
- $("month").innerHTML=months.map((k,i)=>'<option value="'+k+'">'+monthNames[i]+' '+year+'</option>').join("");
- $("month").value=months.includes(preferredMonth)?preferredMonth:(months[0]||"");
+ $("month").innerHTML='<option value="">Choose a month</option>'+months.map((k,i)=>'<option value="'+k+'">'+monthNames[i]+' '+year+'</option>').join("");
+ $("month").value=months.includes(preferredMonth)?preferredMonth:"";
 }
 function setup(){
  const students=data.students;
@@ -103,14 +103,14 @@ function setup(){
  const initialStudent=students.find(s=>s.student_uid===$("student").value);
  const initialYear=setYearOptions(initialStudent, "2026-2027");
  const initialRows=entriesFor(initialStudent.student_uid,initialYear);
- const latestMonth=initialRows.length?monthKey(initialRows[initialRows.length-1].attendance_date):initialYear.slice(0,4)+"-01";
+ const latestMonth=initialRows.length?monthKey(initialRows[initialRows.length-1].attendance_date):"";
  setMonthOptions(initialYear,latestMonth);
  $("student").addEventListener("change",()=>{
   $("profileLink").href="../student-directory/student-profile.html?uid="+encodeURIComponent($("student").value);
   const selected=students.find(s=>s.student_uid===$("student").value);
   const y=setYearOptions(selected,$("year").value);
   const rows=entriesFor(selected.student_uid,y);
-  const latest=rows.length?monthKey(rows[rows.length-1].attendance_date):y.slice(0,4)+"-01";
+  const latest=rows.length?monthKey(rows[rows.length-1].attendance_date):"";
   setMonthOptions(y,latest);
   render();
  });
