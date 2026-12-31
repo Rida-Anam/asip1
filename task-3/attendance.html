@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SparkL | Attendance</title>
+<style>
+:root{--ink:#172b4d;--muted:#64748b;--line:#e2e8f0;--bg:#f5f7fb;--blue:#2457a7;--green:#16734b;--red:#b42318;--amber:#8a5a00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.5}
+main{max-width:1040px;margin:32px auto;padding:0 20px}.notice{background:#fff8e8;border:1px solid #f1d89b;color:#684800;padding:12px 15px;border-radius:10px;margin-bottom:18px;font-size:14px}
+header{margin-bottom:20px}h1{font-size:28px;margin:0 0 5px}h2{font-size:18px;margin:0 0 14px}.sub{color:var(--muted);margin:0}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0;box-shadow:0 2px 8px #172b4d08}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(160px,1fr));gap:14px}label{font-weight:700;font-size:13px;display:block;margin-bottom:6px}select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:var(--ink);font-size:15px}
+.tabs{display:flex;gap:8px;margin-top:16px}.tabs button{border:1px solid #cbd5e1;border-radius:8px;padding:9px 16px;background:white;color:var(--ink);font-weight:700;cursor:pointer}.tabs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
+.student{display:flex;justify-content:space-between;gap:12px;align-items:center}.student strong{font-size:18px}.muted{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{border:1px solid var(--line);border-radius:10px;padding:13px}.stat span{display:block;color:var(--muted);font-size:13px}.stat strong{font-size:24px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.pill{display:inline-block;border-radius:99px;padding:3px 9px;font-weight:700;font-size:12px}.present{background:#e7f6ee;color:var(--green)}.absent{background:#feeeee;color:var(--red)}.unknown{background:#fff5dc;color:var(--amber)}
+.empty{padding:26px;text-align:center;color:var(--muted);background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px}
+.month-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.month-card{border:1px solid var(--line);border-radius:10px;padding:12px}.month-card b{display:block;margin-bottom:5px}.month-card small{color:var(--muted)}
+footer{font-size:12px;color:var(--muted);margin:18px 2px}
+@media(max-width:700px){.controls,.stats{grid-template-columns:1fr 1fr}.month-grid{grid-template-columns:1fr 1fr}.student{align-items:flex-start;flex-direction:column}}
+@media(max-width:440px){.controls,.stats,.month-grid{grid-template-columns:1fr}main{padding:0 12px}}
+</style>
+</head>
+<body>
+<main>
+<div class="notice"><strong>SIMULATED DATA ONLY.</strong> All student and attendance information is fictional and for prototype demonstration.</div>
+<header><h1>Student attendance</h1><p class="sub">View attendance by month or academic year. Present and absent sessions are counted separately; unrecorded sessions are not included in totals.</p></header>
+<section class="panel">
+<div class="controls">
+<div><label for="student">Student</label><select id="student"></select></div>
+<div><label for="year">Academic year</label><select id="year"><option value="2026-2027">2026–2027</option><option value="2025-2026">2025–2026</option></select></div>
+<div id="monthWrap"><label for="month">Month</label><select id="month"></select></div>
+</div>
+<div class="tabs" role="group" aria-label="Attendance period">
+<button id="monthlyBtn" type="button" aria-pressed="true">Monthly view</button>
+<button id="yearlyBtn" type="button" aria-pressed="false">Yearly view</button>
+</div>
+</section>
+<section class="panel">
+<div class="student"><div><strong id="studentName">Loading student…</strong><div class="muted" id="studentMeta"></div></div><div class="muted" id="periodLabel"></div></div>
+<div class="stats" style="margin-top:16px">
+<div class="stat"><span>Present</span><strong id="presentTotal">0</strong></div>
+<div class="stat"><span>Absent</span><strong id="absentTotal">0</strong></div>
+<div class="stat"><span>Recorded sessions</span><strong id="recordedTotal">0</strong></div>
+<div class="stat"><span>Attendance rate</span><strong id="rateTotal">—</strong></div>
+</div>
+</section>
+<section class="panel"><h2 id="detailTitle">Attendance entries</h2><div id="detail"></div></section>
+<footer>Attendance rate = Present ÷ (Present + Absent). “Not recorded” entries are shown but excluded from the rate and recorded-session total. This prototype does not assume a target number of school days.</footer>
+</main>
+<script>
+const monthNames=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const $=id=>document.getElementById(id);
+let data=null, view="month";
+function monthKey(date){return date.slice(0,7)}
+function fmtDate(date){if(!date)return "Date not available";const [y,m,d]=date.split("-");return d+" "+monthNames[Number(m)-1]+" "+y}
+function entriesFor(uid,year){return data.attendance_records.filter(r=>r.student_uid===uid&&r.academic_year===year).sort((a,b)=>a.attendance_date.localeCompare(b.attendance_date))}
+function counts(rows){const present=rows.filter(r=>r.status==="Present").length,absent=rows.filter(r=>r.status==="Absent").length,unknown=rows.filter(r=>r.status!=="Present"&&r.status!=="Absent").length,recorded=present+absent;return{present,absent,unknown,recorded,rate:recorded?(present/recorded*100).toFixed(1)+"%":"—"}}
+function badge(status){const cls=status==="Present"?"present":status==="Absent"?"absent":"unknown";return '<span class="pill '+cls+'">'+status+'</span>'}
+function render(){
+ if(!data)return;
+ const student=data.students.find(s=>s.student_uid===$("student").value);if(!student)return;
+ const year=$("year").value,all=entriesFor(student.student_uid,year);
+ $("studentName").textContent=student.student_name;
+ const centre=data.centres.find(c=>c.centre_id===student.centre_id);
+ $("studentMeta").textContent=student.student_uid+" · "+(centre?centre.centre_name:student.centre_id)+" · School "+student.school_grade;
+ $("monthlyBtn").setAttribute("aria-pressed",String(view==="month"));$("yearlyBtn").setAttribute("aria-pressed",String(view==="year"));
+ $("monthWrap").style.display=view==="month"?"block":"none";
+ let rows=all,label;
+ if(view==="month"){const key=$("month").value;rows=all.filter(r=>monthKey(r.attendance_date)===key);const [y,m]=key.split("-");label=monthNames[Number(m)-1]+" "+y;}
+ else{label="Academic year "+year;}
+ $("periodLabel").textContent=label;
+ const c=counts(rows);$("presentTotal").textContent=c.present;$("absentTotal").textContent=c.absent;$("recordedTotal").textContent=c.recorded;$("rateTotal").textContent=c.rate;
+ $("detailTitle").textContent=view==="month"?"Daily attendance · "+label:"Monthly breakdown · "+label;
+ if(view==="month"){
+  $("detail").innerHTML=rows.length?'<table><thead><tr><th>Date</th><th>Status</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+fmtDate(r.attendance_date)+'</td><td>'+badge(r.status)+'</td></tr>').join("")+'</tbody></table>':'<div class="empty">No attendance entries for '+label+'. Try another month or view the full academic year.</div>';
+ }else{
+  const keys=[...new Set(all.map(r=>monthKey(r.attendance_date)))].sort();
+  if(!keys.length){$("detail").innerHTML='<div class="empty">No attendance entries are available for '+year+'.</div>';return;}
+  $("detail").innerHTML='<div class="month-grid">'+keys.map(key=>{const [y,m]=key.split("-");const mc=counts(all.filter(r=>monthKey(r.attendance_date)===key));return '<div class="month-card"><b>'+monthNames[Number(m)-1]+' '+y+'</b><small>Present: '+mc.present+' · Absent: '+mc.absent+' · Not recorded: '+mc.unknown+'</small></div>'}).join("")+'</div><div style="margin-top:16px"><table><thead><tr><th>Date</th><th>Status</th></tr></thead><tbody>'+all.map(r=>'<tr><td>'+fmtDate(r.attendance_date)+'</td><td>'+badge(r.status)+'</td></tr>').join("")+'</tbody></table></div>';
+ }
+}
+function setup(){
+ const students=data.students;
+ $("student").innerHTML=students.map(s=>'<option value="'+s.student_uid+'">'+s.student_name+' ('+s.student_uid+')</option>').join("");
+ const years=[...new Set(data.attendance_records.map(r=>r.academic_year))].sort().reverse();
+ $("year").innerHTML=years.map(y=>'<option value="'+y+'">'+y.replace("-","–")+'</option>').join("");
+ const months=Array.from({length:12},(_,i)=>"2026-"+String(i+1).padStart(2,"0"));
+ $("month").innerHTML=months.map(k=>{const m=Number(k.slice(5));return '<option value="'+k+'" '+(k==="2026-12"?"selected":"")+'>'+monthNames[m-1]+' 2026</option>'}).join("");
+ $("student").value="SIM-001";
+ $("student").addEventListener("change",render);$("year").addEventListener("change",()=>{const y=$("year").value;$("month").innerHTML=Array.from({length:12},(_,i)=>{const k=y+"-"+String(i+1).padStart(2,"0");return '<option value="'+k+'">'+monthNames[i]+' '+y+'</option>'}).join("");render()});
+ $("month").addEventListener("change",render);
+ $("monthlyBtn").addEventListener("click",()=>{view="month";render()});$("yearlyBtn").addEventListener("click",()=>{view="year";render()});
+ render();
+}
+fetch("sample-records.json").then(r=>{if(!r.ok)throw new Error("Could not load sample records");return r.json()}).then(json=>{data=json;setup()}).catch(()=>{$("studentName").textContent="Sample records could not be loaded";$("detail").innerHTML='<div class="empty">Check that sample-records.json is in the same folder as this page, then reload.</div>'});
+</script>
+</body>
+</html>
