@@ -1,0 +1,202 @@
+{
+  "dataset_notice": "SIMULATED DATA ONLY. All student names, identifiers, centres, dates, attendance entries and educator identifiers are fictional and for prototype demonstration.",
+  "sparkL_method_note": "Learning-level labels and skill-grade rules are placeholders until SparkL's official assessment materials and terminology are confirmed. No skill grade or assessment result is calculated or invented.",
+  "centres": [
+    {
+      "centre_id": "SIM-C01",
+      "centre_name": "Green Valley Learning Centre"
+    },
+    {
+      "centre_id": "SIM-C02",
+      "centre_name": "Sunrise Learning Centre"
+    }
+  ],
+  "students": [
+    {
+      "student_uid": "SIM-001",
+      "student_name": "Aisha Khan",
+      "centre_id": "SIM-C01",
+      "school_grade": "Grade 4",
+      "academic_years": ["2025-2026", "2026-2027"]
+    },
+    {
+      "student_uid": "SIM-002",
+      "student_name": "Rahul Das",
+      "centre_id": "SIM-C01",
+      "school_grade": "Grade 4",
+      "academic_years": ["2026-2027"]
+    },
+    {
+      "student_uid": "SIM-003",
+      "student_name": "Meera Nair",
+      "centre_id": "SIM-C02",
+      "school_grade": "Grade 5",
+      "academic_years": ["2025-2026", "2026-2027"]
+    },
+    {
+      "student_uid": "SIM-004",
+      "student_name": "Arjun Rao",
+      "centre_id": "SIM-C02",
+      "school_grade": "Grade 3",
+      "academic_years": ["2026-2027"]
+    }
+  ],
+  "attendance_records": [
+    {
+      "student_uid": "SIM-001",
+      "academic_year": "2026-2027",
+      "attendance_date": "2026-12-01",
+      "status": "Present"
+    },
+    {
+      "student_uid": "SIM-001",
+      "academic_year": "2026-2027",
+      "attendance_date": "2026-12-02",
+      "status": "Absent"
+    },
+    {
+      "student_uid": "SIM-001",
+      "academic_year": "2026-2027",
+      "attendance_date": "2026-12-03",
+      "status": "Present"
+    },
+    {
+      "student_uid": "SIM-002",
+      "academic_year": "2026-2027",
+      "attendance_date": "2026-12-01",
+      "status": "Present"
+    },
+    {
+      "student_uid": "SIM-003",
+      "academic_year": "2026-2027",
+      "attendance_date": "2026-12-01",
+      "status": "Not recorded"
+    }
+  ],
+  "learning_levels": [
+    {
+      "student_uid": "SIM-001",
+      "academic_year": "2025-2026",
+      "subjects": {
+        "Kannada": { "starting_level": null, "ending_level": null, "level_label_status": "Awaiting SparkL terminology" },
+        "English": { "starting_level": null, "ending_level": null, "level_label_status": "Awaiting SparkL terminology" },
+        "Mathematics": { "starting_level": null, "ending_level": null, "level_label_status": "Awaiting SparkL terminology" }
+      }
+    },
+    {
+      "student_uid": "SIM-001",
+      "academic_year": "2026-2027",
+      "subjects": {
+        "Kannada": { "starting_level": null, "ending_level": null, "level_label_status": "Awaiting SparkL terminology" },
+        "English": { "starting_level": null, "ending_level": null, "level_label_status": "Awaiting SparkL terminology" },
+        "Mathematics": { "starting_level": null, "ending_level": null, "level_label_status": "Awaiting SparkL terminology" }
+      }
+    },
+    {
+      "student_uid": "SIM-002",
+      "academic_year": "2026-2027",
+      "subjects": {
+        "Kannada": { "starting_level": null, "ending_level": null, "level_label_status": "Awaiting SparkL terminology" },
+        "English": { "starting_level": null, "ending_level": null, "level_label_status": "Awaiting SparkL terminology" },
+        "Mathematics": { "starting_level": null, "ending_level": null, "level_label_status": "Awaiting SparkL terminology" }
+      }
+    },
+    {
+      "student_uid": "SIM-003",
+      "academic_year": "2026-2027",
+      "subjects": {
+        "Kannada": { "starting_level": null, "ending_level": null, "level_label_status": "Awaiting SparkL terminology" },
+        "English": { "starting_level": null, "ending_level": null, "level_label_status": "Awaiting SparkL terminology" },
+        "Mathematics": { "starting_level": null, "ending_level": null, "level_label_status": "Awaiting SparkL terminology" }
+      }
+    },
+    {
+      "student_uid": "SIM-004",
+      "academic_year": "2026-2027",
+      "subjects": {
+        "Kannada": { "starting_level": null, "ending_level": null, "level_label_status": "Awaiting SparkL terminology" },
+        "English": { "starting_level": null, "ending_level": null, "level_label_status": "Awaiting SparkL terminology" },
+        "Mathematics": { "starting_level": null, "ending_level": null, "level_label_status": "Awaiting SparkL terminology" }
+      }
+    }
+  ],
+  "periodic_assessments": [
+    {
+      "student_uid": "SIM-001",
+      "academic_year": "2026-2027",
+      "subject": "Kannada",
+      "assessment_period": "Period 1 (placeholder; confirm with SparkL)",
+      "assessment_date": null,
+      "result": null,
+      "result_status": "Not available"
+    },
+    {
+      "student_uid": "SIM-001",
+      "academic_year": "2026-2027",
+      "subject": "English",
+      "assessment_period": "Period 1 (placeholder; confirm with SparkL)",
+      "assessment_date": null,
+      "result": null,
+      "result_status": "Not available"
+    },
+    {
+      "student_uid": "SIM-001",
+      "academic_year": "2026-2027",
+      "subject": "Mathematics",
+      "assessment_period": "Period 1 (placeholder; confirm with SparkL)",
+      "assessment_date": null,
+      "result": null,
+      "result_status": "Not available"
+    }
+  ],
+  "observation_categories": [
+    "General development",
+    "Behaviour",
+    "Memory",
+    "Language proficiency",
+    "Comprehension",
+    "Conceptual understanding"
+  ],
+  "educator_observations": [
+    {
+      "observation_id": "SIM-OBS-001",
+      "student_uid": "SIM-001",
+      "academic_year": "2026-2027",
+      "observation_date": "2026-12-03",
+      "educator_id": "SIM-EDU-01",
+      "category": "General development",
+      "subject": null,
+      "notes": "Example placeholder only. Add a factual observation after educator review."
+    },
+    {
+      "observation_id": "SIM-OBS-002",
+      "student_uid": "SIM-001",
+      "academic_year": "2026-2027",
+      "observation_date": "2026-12-03",
+      "educator_id": "SIM-EDU-01",
+      "category": "Behaviour",
+      "subject": null,
+      "notes": "Not recorded. This entry demonstrates the observation structure only."
+    },
+    {
+      "observation_id": "SIM-OBS-003",
+      "student_uid": "SIM-002",
+      "academic_year": "2026-2027",
+      "observation_date": null,
+      "educator_id": null,
+      "category": "Memory",
+      "subject": null,
+      "notes": "Not recorded."
+    }
+  ],
+  "observation_entry_template": {
+    "observation_id": "SIM-OBS-XXX",
+    "student_uid": "SIM-XXX",
+    "academic_year": "YYYY-YYYY",
+    "observation_date": "YYYY-MM-DD or null",
+    "educator_id": "SIM-EDU-XX or null",
+    "category": "Select one of the six observation categories",
+    "subject": "Kannada, English, Mathematics or null",
+    "notes": "Factual, respectful educator observation or Not recorded."
+  }
+}
