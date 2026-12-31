@@ -82,17 +82,45 @@ function render(){
   $("detail").innerHTML='<div class="month-grid">'+keys.map(key=>{const [y,m]=key.split("-");const mc=counts(all.filter(r=>monthKey(r.attendance_date)===key));return '<div class="month-card"><b>'+monthNames[Number(m)-1]+' '+y+'</b><small>Present: '+mc.present+' · Absent: '+mc.absent+' · Not recorded: '+mc.unknown+'</small></div>'}).join("")+'</div><div style="margin-top:16px"><table><thead><tr><th>Date</th><th>Status</th></tr></thead><tbody>'+all.map(r=>'<tr><td>'+fmtDate(r.attendance_date)+'</td><td>'+badge(r.status)+'</td></tr>').join("")+'</tbody></table></div>';
  }
 }
+function setYearOptions(student, preferredYear){
+ const years=(student.academic_years||[]).slice().sort().reverse();
+ $("year").innerHTML=years.map(y=>'<option value="'+y+'">'+y.replace("-","–")+'</option>').join("");
+ const chosen=years.includes(preferredYear)?preferredYear:(years[0]||"");
+ $("year").value=chosen;
+ return chosen;
+}
+function setMonthOptions(year, preferredMonth){
+ const months=Array.from({length:12},(_,i)=>year+"-"+String(i+1).padStart(2,"0"));
+ $("month").innerHTML=months.map((k,i)=>'<option value="'+k+'">'+monthNames[i]+' '+year+'</option>').join("");
+ $("month").value=months.includes(preferredMonth)?preferredMonth:(months[0]||"");
+}
 function setup(){
  const students=data.students;
  $("student").innerHTML=students.map(s=>'<option value="'+s.student_uid+'">'+s.student_name+' ('+s.student_uid+')</option>').join("");
- const years=[...new Set(data.attendance_records.map(r=>r.academic_year))].sort().reverse();
- $("year").innerHTML=years.map(y=>'<option value="'+y+'">'+y.replace("-","–")+'</option>').join("");
- const months=Array.from({length:12},(_,i)=>"2026-"+String(i+1).padStart(2,"0"));
- $("month").innerHTML=months.map(k=>{const m=Number(k.slice(5));return '<option value="'+k+'" '+(k==="2026-12"?"selected":"")+'>'+monthNames[m-1]+' 2026</option>'}).join("");
- $("student").value="SIM-001";
- $("student").addEventListener("change",render);$("year").addEventListener("change",()=>{const y=$("year").value;$("month").innerHTML=Array.from({length:12},(_,i)=>{const k=y+"-"+String(i+1).padStart(2,"0");return '<option value="'+k+'">'+monthNames[i]+' '+y+'</option>'}).join("");render()});
+ $("student").value=students.some(s=>s.student_uid==="SIM-001")?"SIM-001":(students[0]?.student_uid||"");
+ const initialStudent=students.find(s=>s.student_uid===$("student").value);
+ const initialYear=setYearOptions(initialStudent, "2026-2027");
+ const initialRows=entriesFor(initialStudent.student_uid,initialYear);
+ const latestMonth=initialRows.length?monthKey(initialRows[initialRows.length-1].attendance_date):initialYear.slice(0,4)+"-01";
+ setMonthOptions(initialYear,latestMonth);
+ $("student").addEventListener("change",()=>{
+  const selected=students.find(s=>s.student_uid===$("student").value);
+  const y=setYearOptions(selected,$("year").value);
+  const rows=entriesFor(selected.student_uid,y);
+  const latest=rows.length?monthKey(rows[rows.length-1].attendance_date):y.slice(0,4)+"-01";
+  setMonthOptions(y,latest);
+  render();
+ });
+ $("year").addEventListener("change",()=>{
+  const y=$("year").value;
+  const rows=entriesFor($("student").value,y);
+  const latest=rows.length?monthKey(rows[rows.length-1].attendance_date):y.slice(0,4)+"-01";
+  setMonthOptions(y,latest);
+  render();
+ });
  $("month").addEventListener("change",render);
- $("monthlyBtn").addEventListener("click",()=>{view="month";render()});$("yearlyBtn").addEventListener("click",()=>{view="year";render()});
+ $("monthlyBtn").addEventListener("click",()=>{view="month";render()});
+ $("yearlyBtn").addEventListener("click",()=>{view="year";render()});
  render();
 }
 fetch("sample-records.json").then(r=>{if(!r.ok)throw new Error("Could not load sample records");return r.json()}).then(json=>{data=json;setup()}).catch(()=>{$("studentName").textContent="Sample records could not be loaded";$("detail").innerHTML='<div class="empty">Check that sample-records.json is in the same folder as this page, then reload.</div>'});
