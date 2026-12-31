@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SparkL student directory prototype using fictional sample records.">
+  <title>SparkL | Student Directory</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#182230;background:#f5f7fb;font-synthesis:none}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh}
+    .shell{max-width:1050px;margin:0 auto;padding:36px 22px 64px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:34px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:750;font-size:1.15rem;letter-spacing:.01em}
+    .mark{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#174b45;color:white;font-weight:800}
+    .tag{font-size:.82rem;color:#526071}
+    h1{font-size:clamp(1.8rem,4vw,2.5rem);letter-spacing:-.04em;margin:0 0 8px}
+    .intro{color:#596579;margin:0 0 24px;line-height:1.6}
+    .notice{border:1px solid #e8d9a5;background:#fff9e8;color:#624c12;border-radius:12px;padding:13px 16px;margin:0 0 26px;font-size:.92rem;line-height:1.5}
+    .toolbar{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+    .search-wrap{position:relative;flex:1}
+    .search-wrap span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#758195}
+    input{width:100%;border:1px solid #d5dce6;border-radius:11px;background:#fff;padding:13px 15px 13px 42px;font:inherit;color:inherit;outline:none}
+    input:focus{border-color:#327d72;box-shadow:0 0 0 3px #327d7220}
+    button{border:1px solid #d5dce6;background:#fff;color:#334155;border-radius:10px;padding:12px 15px;font:inherit;cursor:pointer}
+    button:hover{background:#f0f4f7}
+    .meta{display:flex;justify-content:space-between;gap:12px;color:#647084;font-size:.9rem;margin:0 2px 14px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .student{background:white;border:1px solid #e2e7ee;border-radius:15px;padding:19px;box-shadow:0 3px 12px #15223808}
+    .student-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+    .student h2{font-size:1.08rem;margin:0 0 5px}
+    .uid{font-size:.84rem;color:#637087;font-variant-numeric:tabular-nums}
+    .grade{background:#edf5f3;color:#245c53;border-radius:999px;padding:5px 10px;font-size:.78rem;white-space:nowrap}
+    dl{display:grid;grid-template-columns:105px 1fr;gap:9px 12px;margin:18px 0 0;font-size:.9rem}
+    dt{color:#778195}dd{margin:0;color:#344054}
+    .years{display:flex;flex-wrap:wrap;gap:6px}
+    .year{background:#f1f3f7;border-radius:7px;padding:4px 8px;font-size:.8rem}
+    .empty{grid-column:1/-1;text-align:center;background:#fff;border:1px dashed #cbd4df;border-radius:15px;padding:42px 20px;color:#596579}
+    .empty h2{margin:0 0 8px;color:#273449;font-size:1.1rem}
+    .empty p{margin:0;line-height:1.5}
+    footer{margin-top:28px;color:#778195;font-size:.82rem;line-height:1.5}
+    @media(max-width:650px){.shell{padding:24px 15px 48px}.grid{grid-template-columns:1fr}.toolbar{align-items:stretch}.tag{display:none}dl{grid-template-columns:95px 1fr}}
+    @media(max-width:420px){.toolbar{flex-direction:column}.toolbar button{width:100%}.meta{font-size:.82rem}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand"><div class="mark" aria-hidden="true">S</div><span>SparkL</span></div>
+      <div class="tag">Student records · Prototype demonstration</div>
+    </header>
+    <section aria-labelledby="page-title">
+      <h1 id="page-title">Student directory</h1>
+      <p class="intro">Find a student using their name or unique student ID (UID).</p>
+      <p class="notice"><strong>SIMULATED DATA ONLY.</strong> All student names, IDs, centres and school grades shown here are fictional examples for prototype testing. They are not real SparkL student records.</p>
+      <div class="toolbar">
+        <label class="search-wrap">
+          <span aria-hidden="true">⌕</span>
+          <input id="search" type="search" placeholder="Search by student name or UID…" autocomplete="off" aria-label="Search by student name or UID">
+        </label>
+        <button id="clear" type="button">Clear search</button>
+      </div>
+      <div class="meta"><span id="result-count" aria-live="polite">4 students</span><span>Search updates as you type</span></div>
+      <section id="results" class="grid" aria-label="Student search results">
+        <article class="student" data-name="aisha khan" data-uid="sim-001">
+          <div class="student-top"><div><h2>Aisha Khan</h2><div class="uid">UID: SIM-001</div></div><span class="grade">Grade 4</span></div>
+          <dl><dt>Centre</dt><dd>Green Valley Learning Centre <span class="uid">(SIM-C01)</span></dd><dt>Academic years</dt><dd class="years"><span class="year">2025–2026</span><span class="year">2026–2027</span></dd></dl>
+        </article>
+        <article class="student" data-name="rahul das" data-uid="sim-002">
+          <div class="student-top"><div><h2>Rahul Das</h2><div class="uid">UID: SIM-002</div></div><span class="grade">Grade 4</span></div>
+          <dl><dt>Centre</dt><dd>Green Valley Learning Centre <span class="uid">(SIM-C01)</span></dd><dt>Academic years</dt><dd class="years"><span class="year">2026–2027</span></dd></dl>
+        </article>
+        <article class="student" data-name="meera nair" data-uid="sim-003">
+          <div class="student-top"><div><h2>Meera Nair</h2><div class="uid">UID: SIM-003</div></div><span class="grade">Grade 5</span></div>
+          <dl><dt>Centre</dt><dd>Sunrise Learning Centre <span class="uid">(SIM-C02)</span></dd><dt>Academic years</dt><dd class="years"><span class="year">2025–2026</span><span class="year">2026–2027</span></dd></dl>
+        </article>
+        <article class="student" data-name="arjun rao" data-uid="sim-004">
+          <div class="student-top"><div><h2>Arjun Rao</h2><div class="uid">UID: SIM-004</div></div><span class="grade">Grade 3</span></div>
+          <dl><dt>Centre</dt><dd>Sunrise Learning Centre <span class="uid">(SIM-C02)</span></dd><dt>Academic years</dt><dd class="years"><span class="year">2026–2027</span></dd></dl>
+        </article>
+      </section>
+    </section>
+    <footer>Prototype demonstration only. No assessment scores or skill-grade values are displayed because approved assessment details were not supplied. School grade is shown separately from SparkL’s skill-grade assessment.</footer>
+  </main>
+  <script>
+    const searchInput = document.getElementById("search");
+    const clearButton = document.getElementById("clear");
+    const resultCount = document.getElementById("result-count");
+    const results = document.getElementById("results");
+    const students = [...results.querySelectorAll(".student")];
+
+    function updateResults() {
+      const query = searchInput.value.trim().toLocaleLowerCase();
+      let visible = 0;
+      students.forEach((student) => {
+        const matches = student.dataset.name.includes(query) || student.dataset.uid.includes(query);
+        student.hidden = !matches;
+        if (matches) visible += 1;
+      });
+      results.querySelector(".empty")?.remove();
+      if (visible === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.innerHTML = "<h2>No students found</h2><p>No student matches that name or UID. Check the spelling or try another search.</p>";
+        results.append(empty);
+      }
+      resultCount.textContent = visible === 1 ? "1 student found" : visible + " students found";
+    }
+
+    searchInput.addEventListener("input", updateResults);
+    clearButton.addEventListener("click", () => {
+      searchInput.value = "";
+      updateResults();
+      searchInput.focus();
+    });
+  </script>
+</body>
+</html>
