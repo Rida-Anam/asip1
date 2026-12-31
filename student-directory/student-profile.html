@@ -71,7 +71,7 @@ function renderObservations(data){
  host.innerHTML=records.length?records.map(item=>'<article class="observation-record"><h3>'+esc(item.category||"Category not supplied")+' <span class="saved-label">'+esc(item.source)+'</span></h3><p class="observation-meta">'+fmtDate(item.observation_date)+' · '+esc(item.subject||"General")+'</p><p>'+esc(item.notes||"No observation text supplied.")+'</p></article>').join(""):'<p class="empty-observations">No observations have been added for this simulated student yet.</p>';
  const dateInput=document.getElementById("observation-date");
  if(dateInput&&!dateInput.value){const now=new Date();dateInput.value=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");}
- form.addEventListener("submit",event=>{
+ if(form.dataset.bound!=="true"){form.dataset.bound="true";form.addEventListener("submit",event=>{
   event.preventDefault();
   const date=dateInput.value,category=document.getElementById("observation-category").value,subject=document.getElementById("observation-subject").value,notes=document.getElementById("observation-notes").value.trim();
   if(!date||!category||!notes){status.textContent="Please add a date, category and observation note.";return;}
@@ -82,7 +82,7 @@ function renderObservations(data){
   form.reset();
   const now=new Date();dateInput.value=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");
   status.textContent="Observation saved and added to this student record.";
- });
+ });}
 }
 
 fetch("../task-3/sample-records.json").then(response=>{if(!response.ok)throw new Error("Sample data unavailable");return response.json();}).then(render).catch(()=>{root.innerHTML='<section class="not-found"><h1>Sample record could not be loaded</h1><p>Check that task-3/sample-records.json is available in the repository, then reload this page.</p></section>';});
