@@ -8,7 +8,7 @@
 :root{--ink:#172b4d;--muted:#64748b;--line:#e2e8f0;--bg:#f5f7fb;--blue:#2457a7;--green:#16734b;--red:#b42318;--amber:#8a5a00}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.5}
 main{max-width:1040px;margin:32px auto;padding:0 20px}.notice{background:#fff8e8;border:1px solid #f1d89b;color:#684800;padding:12px 15px;border-radius:10px;margin-bottom:18px;font-size:14px}
-header{margin-bottom:20px}h1{font-size:28px;margin:0 0 5px}h2{font-size:18px;margin:0 0 14px}.sub{color:var(--muted);margin:0}
+header{margin-bottom:20px}header .back{display:inline-block;margin-top:8px;color:var(--blue);font-size:14px;font-weight:700;text-decoration:none}h1{font-size:28px;margin:0 0 5px}h2{font-size:18px;margin:0 0 14px}.sub{color:var(--muted);margin:0}
 .panel{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0;box-shadow:0 2px 8px #172b4d08}
 .controls{display:grid;grid-template-columns:repeat(3,minmax(160px,1fr));gap:14px}label{font-weight:700;font-size:13px;display:block;margin-bottom:6px}select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:var(--ink);font-size:15px}
 .tabs{display:flex;gap:8px;margin-top:16px}.tabs button{border:1px solid #cbd5e1;border-radius:8px;padding:9px 16px;background:white;color:var(--ink);font-weight:700;cursor:pointer}.tabs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
@@ -26,7 +26,7 @@ footer{font-size:12px;color:var(--muted);margin:18px 2px}
 <body>
 <main>
 <div class="notice"><strong>SIMULATED DATA ONLY.</strong> All student and attendance information is fictional and for prototype demonstration.</div>
-<header><h1>Student attendance</h1><p class="sub">View attendance by month or academic year. Present and absent sessions are counted separately; unrecorded sessions are not included in totals.</p></header>
+<header><h1>Student attendance</h1><p class="sub">View attendance by month or academic year. Present and absent sessions are counted separately; unrecorded sessions are not included in totals.</p><a class="back" id="profileLink" href="../student-directory/index.html">← Back to student directory</a></header>
 <section class="panel">
 <div class="controls">
 <div><label for="student">Student</label><select id="student"></select></div>
@@ -51,6 +51,7 @@ footer{font-size:12px;color:var(--muted);margin:18px 2px}
 <footer>Attendance rate = Present ÷ (Present + Absent). “Not recorded” entries are shown but excluded from the rate and recorded-session total. This prototype does not assume a target number of school days.</footer>
 </main>
 <script>
+const requestedUid=new URLSearchParams(window.location.search).get("uid");
 const monthNames=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const $=id=>document.getElementById(id);
 let data=null, view="month";
@@ -97,13 +98,15 @@ function setMonthOptions(year, preferredMonth){
 function setup(){
  const students=data.students;
  $("student").innerHTML=students.map(s=>'<option value="'+s.student_uid+'">'+s.student_name+' ('+s.student_uid+')</option>').join("");
- $("student").value=students.some(s=>s.student_uid==="SIM-001")?"SIM-001":(students[0]?.student_uid||"");
+ $("student").value=students.some(s=>s.student_uid===requestedUid)?requestedUid:(students.some(s=>s.student_uid==="SIM-001")?"SIM-001":(students[0]?.student_uid||""));
+ $("profileLink").href="../student-directory/student-profile.html?uid="+encodeURIComponent($("student").value);
  const initialStudent=students.find(s=>s.student_uid===$("student").value);
  const initialYear=setYearOptions(initialStudent, "2026-2027");
  const initialRows=entriesFor(initialStudent.student_uid,initialYear);
  const latestMonth=initialRows.length?monthKey(initialRows[initialRows.length-1].attendance_date):initialYear.slice(0,4)+"-01";
  setMonthOptions(initialYear,latestMonth);
  $("student").addEventListener("change",()=>{
+  $("profileLink").href="../student-directory/student-profile.html?uid="+encodeURIComponent($("student").value);
   const selected=students.find(s=>s.student_uid===$("student").value);
   const y=setYearOptions(selected,$("year").value);
   const rows=entriesFor(selected.student_uid,y);
