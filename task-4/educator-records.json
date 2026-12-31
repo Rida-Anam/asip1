@@ -1,0 +1,59 @@
+{
+  "dataset_notice": "SIMULATED EDUCATOR DATA ONLY. All names, IDs, centres and monitoring entries below are fictional examples for prototype development. They are not SparkL records, findings or ratings.",
+  "field_guidance": {
+    "attendance": "Attendance information for the educator. The measurement period and calculation must be confirmed with SparkL.",
+    "language_proficiency": "Language proficiency field. The language(s), assessment method and scale must be confirmed with SparkL.",
+    "teaching_creativity": "Teaching creativity field. The definition and evidence/assessment method must be confirmed with SparkL.",
+    "quality_of_documentation": "Quality of documentation field. The expected documents and review criteria must be confirmed with SparkL.",
+    "achievement_of_learning_targets": "Achievement of learning targets field. The target-setting and achievement method must be confirmed with SparkL."
+  },
+  "educators": [
+    {
+      "educator_id": "SIM-EDU-01",
+      "educator_name": "Kavya Rao",
+      "centre_id": "SIM-C01",
+      "role_label": "Educator (simulated)",
+      "monitoring_fields": {
+        "attendance": { "example_entry": "Example only: 18 of 20 scheduled days recorded as present.", "status": "Illustrative; period and calculation not confirmed" },
+        "language_proficiency": { "example_entry": "Example only: language proficiency review pending.", "status": "Not assessed in this sample" },
+        "teaching_creativity": { "example_entry": "Example only: educator used a story-based activity in a demonstration lesson.", "status": "Illustrative observation; no rating scale" },
+        "quality_of_documentation": { "example_entry": "Example only: weekly lesson notes shown as available for review.", "status": "Illustrative; review criteria not confirmed" },
+        "achievement_of_learning_targets": { "example_entry": "Example only: target review pending.", "status": "Not assessed in this sample" }
+      }
+    },
+    {
+      "educator_id": "SIM-EDU-02",
+      "educator_name": "Imran Sheikh",
+      "centre_id": "SIM-C01",
+      "role_label": "Educator (simulated)",
+      "monitoring_fields": {
+        "attendance": { "example_entry": "Example only: attendance record not supplied.", "status": "Not recorded" },
+        "language_proficiency": { "example_entry": "Example only: language proficiency review pending.", "status": "Not assessed in this sample" },
+        "teaching_creativity": { "example_entry": "Example only: no demonstration observation supplied.", "status": "Not recorded" },
+        "quality_of_documentation": { "example_entry": "Example only: sample documentation not supplied.", "status": "Not recorded" },
+        "achievement_of_learning_targets": { "example_entry": "Example only: learning-target review pending.", "status": "Not assessed in this sample" }
+      }
+    },
+    {
+      "educator_id": "SIM-EDU-03",
+      "educator_name": "Nisha Menon",
+      "centre_id": "SIM-C02",
+      "role_label": "Educator (simulated)",
+      "monitoring_fields": {
+        "attendance": { "example_entry": "Example only: 16 of 18 scheduled days recorded as present.", "status": "Illustrative; period and calculation not confirmed" },
+        "language_proficiency": { "example_entry": "Example only: language proficiency evidence awaiting review.", "status": "Pending" },
+        "teaching_creativity": { "example_entry": "Example only: group activity noted in a demonstration lesson.", "status": "Illustrative observation; no rating scale" },
+        "quality_of_documentation": { "example_entry": "Example only: monthly learner notes shown as available for review.", "status": "Illustrative; review criteria not confirmed" },
+        "achievement_of_learning_targets": { "example_entry": "Example only: target review pending.", "status": "Not assessed in this sample" }
+      }
+    }
+  ],
+  "confirmation_needed": [
+    "Attendance period, source and calculation.",
+    "Languages covered and the official proficiency scale or evidence requirements.",
+    "Meaning and evidence standard for teaching creativity.",
+    "Documentation expected and quality-review criteria.",
+    "How learning targets are defined, measured and reported.",
+    "Who may view, edit and retain educator monitoring records."
+  ]
+}
